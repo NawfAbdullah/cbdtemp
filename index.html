@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crescent Blood Donors - Coming Soon</title>
+    <style>
+        /* Define color variables from the logo */
+        :root {
+            --primary-blue: #0b2f6c; /* A slightly darker blue for better contrast */
+            --accent-red: #c8102e;   /* A strong red from the logo */
+            --accent-green: #16a34a; /* Green from the slogan */
+            --light-bg: #f4f4f9;     /* A very light grey for the background */
+            --dark-text: #333333;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .logo {
+            max-width: 150px;
+            height: auto;
+            margin-bottom: 2rem;
+            border-radius: 100%;
+        }
+
+        h1 {
+            color: var(--primary-blue);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        #timer {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .time-unit {
+            background-color: #ffffff;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+            min-width: 80px;
+        }
+
+        .time-unit span {
+            display: block;
+        }
+
+        .time-unit .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent-red);
+        }
+
+        .time-unit .label {
+            font-size: 0.8rem;
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        .slogan {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .slogan .red {
+            color: var(--accent-red);
+        }
+
+        .slogan .green {
+            color: var(--accent-green);
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        <img src="./assets/images.png" alt="Crescent Blood Donors Logo" class="logo">
+
+        <h1>Our Website is Launching Soon In Sha Allah!</h1>
+        <p>We are working hard to bring you a new online experience. Stay tuned!</p>
+
+        <div id="timer">
+            <div class="time-unit">
+                <span class="number" id="days">00</span>
+                <span class="label">Days</span>
+            </div>
+            <div class="time-unit">
+                <span class="number" id="hours">00</span>
+                <span class="label">Hours</span>
+            </div>
+            <div class="time-unit">
+                <span class="number" id="minutes">00</span>
+                <span class="label">Minutes</span>
+            </div>
+            <div class="time-unit">
+                <span class="number" id="seconds">00</span>
+                <span class="label">Seconds</span>
+            </div>
+        </div>
+
+        <footer class="slogan">
+            <span class="red">SHARE BLOOD!</span> <span class="green">SAVE LIFE!</span>
+        </footer>
+    </main>
+
+    <script>
+        // Set the date we're counting down to
+        const countDownDate = new Date("Oct 15, 2025 00:00:00").getTime();
+
+        // Update the count down every 1 second
+        const x = setInterval(function() {
+
+            // Get today's date and time
+            const now = new Date().getTime();
+
+            // Find the distance between now and the count down date
+            const distance = countDownDate - now;
+
+            // Time calculations for days, hours, minutes and seconds
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            // Function to add a leading zero if number is less than 10
+            const formatTime = (time) => time < 10 ? `0${time}` : time;
+
+            // Display the result in the elements
+            document.getElementById("days").innerHTML = formatTime(days);
+            document.getElementById("hours").innerHTML = formatTime(hours);
+            document.getElementById("minutes").innerHTML = formatTime(minutes);
+            document.getElementById("seconds").innerHTML = formatTime(seconds);
+
+            // If the count down is finished, write some text
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("timer").innerHTML = "<h2>We Are Live!</h2>";
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
